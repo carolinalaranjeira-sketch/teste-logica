@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)https://playful-hamster-fb667e.netlify.app/ -->
+<html lang="pt-br" data-lt-installed="true"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Processo Seletivo - Portal de Testes</title>
+    <!-- EmailJS SDK -->
+    <script src="./Processo Seletivo - Portal de Testes_files/email.min.js.download"></script>
+    <script (function(){emailjs.init("uksnyuasjlkgsry2q");="" })()=""></script>
+    
+    <style>
+        :root { --blue: #2563eb; --bg: #eff6ff; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .hidden { display: none !important; }
+        .main-card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); width: 100%; max-width: 800px; text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: 1px solid #e0e0e0; }
+        .btn { background: var(--blue); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 10px; }
+        .input { width: 90%; padding: 12px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+        .q-img { width: 100%; max-height: 400px; object-fit: contain; margin: 20px 0; border: 1px solid #ddd; border-radius: 8px; }
+        .opt-btn { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--blue); background: white; color: var(--blue); font-weight: bold; cursor: pointer; margin: 5px; }
+    </style>
+<meta id="bbafmabaelnnkondpfpjmdklbmfnbmol"><link rel="stylesheet" type="text/css" href="chrome-extension://mklbhckkgddhlcdagmobdmnadpjokkkn/TopFrame.css"><link rel="stylesheet" type="text/css" href="chrome-extension://mklbhckkgddhlcdagmobdmnadpjokkkn/AllFrames.css"></head>
+<body>
+
+    <div id="home-screen" class="main-card">
+        <h1>Processo Seletivo - Teste de Lógica</h1>
+        <p>Identifique-se para iniciar:</p>
+        <input type="text" id="nome-candidato" class="input" placeholder="Seu nome completo...">
+        <input type="email" id="email-candidato" class="input" placeholder="Seu e-mail...">
+        <div class="grid" id="card-grid"><div class="card"><h3>Séries e Padrões</h3><p>📝 13 questões</p><p>⏱️ 3 min</p><button class="btn" onclick="startFlow(1)">Iniciar</button></div><div class="card"><h3>Classificação</h3><p>📝 14 questões</p><p>⏱️ 4 min</p><button class="btn" onclick="startFlow(2)">Iniciar</button></div><div class="card"><h3>Matrizes e Lógica</h3><p>📝 13 questões</p><p>⏱️ 3 min</p><button class="btn" onclick="startFlow(3)">Iniciar</button></div><div class="card"><h3>Rotação e Transformação</h3><p>📝 10 questões</p><p>⏱️ 3 min</p><button class="btn" onclick="startFlow(4)">Iniciar</button></div><div class="card"><h3>Séries e Padrões</h3><p>📝 13 questões</p><p>⏱️ 3 min</p><button class="btn" onclick="startFlow(1)">Iniciar</button></div><div class="card"><h3>Classificação</h3><p>📝 14 questões</p><p>⏱️ 4 min</p><button class="btn" onclick="startFlow(2)">Iniciar</button></div><div class="card"><h3>Matrizes e Lógica</h3><p>📝 13 questões</p><p>⏱️ 3 min</p><button class="btn" onclick="startFlow(3)">Iniciar</button></div><div class="card"><h3>Rotação e Transformação</h3><p>📝 10 questões</p><p>⏱️ 3 min</p><button class="btn" onclick="startFlow(4)">Iniciar</button></div></div>
+    </div>
+
+    <div id="examples-screen" class="hidden main-card">
+        <h2>Instruções</h2>
+        <img id="ex-img" class="q-img" src="file:///C:/Users/carol/Downloads/index.html">
+        <p id="ex-desc" style="text-align: left; white-space: pre-line; line-height: 1.5;"></p>
+        <button class="btn" onclick="startQuiz()">Iniciar Teste Agora</button>
+    </div>
+
+    <div id="quiz-screen" class="hidden main-card">
+        <div id="timer" style="font-size: 2rem; color: var(--blue); font-weight: bold;">00:00</div>
+        <h3 id="q-title"></h3>
+        <img id="q-image" class="q-img" src="https://playful-hamster-fb667e.netlify.app/">
+        <div id="options"></div>
+    </div>
+
+    <div id="final-screen" class="hidden main-card">
+        <h2>Etapa Finalizada</h2>
+        <p id="final-message" style="font-size: 1.5rem; line-height: 1.6; margin: 20px 0;"></p>
+        <p>Seus resultados foram registrados. ✅<br>Boa sorte!</p>
+        <button class="btn" onclick="location.reload()">Reiniciar Portal</button>
+    </div>
+
+    <script>
+        const tests = [
+            { id: 1, title: "Séries e Padrões", q: 13, time: 180, exImg: 'https://i.postimg.cc/G2ZS9nQh/pasted-file-j-HLTU4-image-aff03e3d.png', exDesc: 'E1: O ramo se inclina gradualmente para a direita.\nE2: O quadrado vai sendo preenchido progressivamente.\nE3: A cada etapa é adicionada uma nova pétala.' },
+            { id: 2, title: "Classificação", q: 14, time: 240, exImg: 'https://i.postimg.cc/Rh0SXfts/exemplo-2.png', exDesc: 'E1: Escolha duas figuras que sejam diferentes das demais.\nE2: Identifique os dois círculos que não seguem o mesmo padrão.' },
+            { id: 3, title: "Matrizes e Lógica", q: 13, time: 180, exImg: 'https://i.postimg.cc/bYH82mKM/exemplo-3.png', exDesc: 'E1: A linha diagonal gira na mesma direção mantendo a mesma espessura.\nE2: As figuras alternam a direção e o padrão apresentado.' },
+            { id: 4, title: "Rotação e Transformação", q: 10, time: 180, exImg: 'https://i.postimg.cc/BZMhPDn4/Captura-de-tela-2026-03-13-153841.png', exDesc: 'E1: O ponto está dentro de duas figuras geométricas ao mesmo tempo.\nE2: O ponto está dentro do triângulo, mas fora do retângulo.\nE3: O ponto está sobre uma curva e dentro de um triângulo.' }
+        ];
+
+        const quizData = {
+            1: [ {img: 'https://i.postimg.cc/qM7Cg6NK/pasted-file-Lh-OWv6-image-1734181c.png', correct: [1]}, {img: 'https://i.postimg.cc/bvYvVK1Z/questão_2.png', correct: [2]}, {img: 'https://i.postimg.cc/xdjdpWLc/q3.png', correct: [1]}, {img: 'https://i.postimg.cc/Dzfzpt1z/q4.png', correct: [3]}, {img: 'https://i.postimg.cc/jjqj3Gyq/q5.png', correct: [4]}, {img: 'https://i.postimg.cc/N0G0CWRg/q6.png', correct: [1]}, {img: 'https://i.postimg.cc/R0C0pjw9/q7.png', correct: [3]}, {img: 'https://i.postimg.cc/rpypZv5T/q8.png', correct: [1]}, {img: 'https://i.postimg.cc/mrZrp0CK/q9.png', correct: [5]}, {img: 'https://i.postimg.cc/yN6Npwc5/q10.png', correct: [2]}, {img: 'https://i.postimg.cc/zfDf29KQ/q11.png', correct: [1]}, {img: 'https://i.postimg.cc/6Q6QbDng/q12.png', correct: [1]}, {img: 'https://i.postimg.cc/zGFBjJbP/q13.png', correct: [4]} ],
+            2: [ {img:'https://i.postimg.cc/nhhWr2xb/t2q1.png', correct: [1, 4]}, {img:'https://i.postimg.cc/kggHGsmL/t2q2.png', correct: [0, 4]}, {img:'https://i.postimg.cc/JzzF0xL9/t1q3.png', correct: [0, 3]}, {img:'https://i.postimg.cc/8zzYc4S9/t2q4.png', correct: [2, 4]}, {img:'https://i.postimg.cc/RZZYhdB8/t2q5.png', correct: [1, 4]}, {img:'https://i.postimg.cc/0yy4jnsZ/t2q6.png', correct: [0, 3]}, {img:'https://i.postimg.cc/x11Z8525/t2q7.png', correct: [1, 4]}, {img:'https://i.postimg.cc/x11Z852P/t2q8.png', correct: [1, 4]}, {img:'https://i.postimg.cc/x11Z8523/t2q9.png', correct: [0, 3]}, {img:'https://i.postimg.cc/QddzCm37/t2q10.png', correct: [1, 3]}, {img:'https://i.postimg.cc/Z55QnHSd/t2q11.png', correct: [0, 4]}, {img:'https://i.postimg.cc/ZKcgJg1j/t2q13.png', correct: [2, 3]}, {img:'https://i.postimg.cc/c4mjdjVh/t2q133.png', correct: [1, 2]}, {img:'https://i.postimg.cc/Nf4VQVWk/t2q14.png', correct: [0, 1]} ],
+            3: [ {img:'https://i.postimg.cc/qM2TdjGG/Captura_de_tela_2026_03_13_152253.png',correct:[4]}, {img:'https://i.postimg.cc/027sqcCc/Captura_de_tela_2026_03_13_152300.png',correct:[4]}, {img:'https://i.postimg.cc/kXWmdfy1/Captura_de_tela_2026_03_13_152306.png',correct:[4]}, {img:'https://i.postimg.cc/8PLSVtbn/Captura_de_tela_2026_03_13_152311.png',correct:[1]}, {img:'https://i.postimg.cc/RVwBzXTp/Captura_de_tela_2026_03_13_152316.png',correct:[2]}, {img:'https://i.postimg.cc/ncqJt01g/Captura_de_tela_2026_03_13_152324.png',correct:[3]}, {img:'https://i.postimg.cc/BQ20GMCR/Captura_de_tela_2026_03_13_152332.png',correct:[4]}, {img:'https://i.postimg.cc/ncqJt016/Captura_de_tela_2026_03_13_152342.png',correct:[4]}, {img:'https://i.postimg.cc/wTDpd0VK/Captura_de_tela_2026_03_13_152351.png',correct:[0]}, {img:'https://i.postimg.cc/Qxc3r0bZ/Captura_de_tela_2026_03_13_152357.png',correct:[0]}, {img:'https://i.postimg.cc/J4jLWPqW/Captura_de_tela_2026_03_13_152404.png',correct:[5]}, {img:'https://i.postimg.cc/bN1hj3Th/Captura_de_tela_2026_03_13_152411.png',correct:[2]}, {img:'https://i.postimg.cc/c4fSNXmZ/Captura_de_tela_2026_03_13_152418.png',correct:[2]} ],
+            4: [ {img:'https://i.postimg.cc/QC2KK0Bb/Captura_de_tela_2026_03_13_154031.png',correct:[1]}, {img:'https://i.postimg.cc/1XkVVJgJ/Captura_de_tela_2026_03_13_154036.png',correct:[0]}, {img:'https://i.postimg.cc/J0fHHPy6/Captura_de_tela_2026_03_13_154045.png',correct:[3]}, {img:'https://i.postimg.cc/BbrPPM8h/Captura_de_tela_2026_03_13_154050.png',correct:[3]}, {img:'https://i.postimg.cc/ZnGvvV9s/Captura_de_tela_2026_03_13_154058.png',correct:[0]}, {img:'https://i.postimg.cc/2ysLL2qt/Captura_de_tela_2026_03_13_154107.png',correct:[1]}, {img:'https://i.postimg.cc/2ysLL2qM/Captura_de_tela_2026_03_13_154112.png',correct:[2]}, {img:'https://i.postimg.cc/mkv118cK/Captura_de_tela_2026_03_13_154132.png',correct:[3]}, {img:'https://i.postimg.cc/3Ns00nyP/Captura_de_tela_2026_03_13_154149.png',correct:[0]}, {img:'https://i.postimg.cc/vTJxx3gF/Captura_de_tela_2026_03_13_154154.png',correct:[3]} ]
+        };
+
+        let currentId, currentQ = 0, results = {1:0, 2:0, 3:0, 4:0}, finished = [], timeLeft, timerInterval;
+
+        tests.forEach(t => {
+            document.getElementById('card-grid').innerHTML += `<div class="card"><h3>${t.title}</h3><p>📝 ${t.q} questões</p><p>⏱️ ${t.time/60} min</p><button class="btn" onclick="startFlow(${t.id})">Iniciar</button></div>`;
+        });
+
+        function startFlow(id) {
+            if(!document.getElementById('nome-candidato').value || !document.getElementById('email-candidato').value) return alert("Preencha nome e e-mail!");
+            currentId = id; currentQ = 0;
+            const test = tests.find(t => t.id === id);
+            timeLeft = test.time;
+            document.getElementById('home-screen').classList.add('hidden');
+            document.getElementById('examples-screen').classList.remove('hidden');
+            document.getElementById('ex-img').src = test.exImg;
+            document.getElementById('ex-desc').innerText = test.exDesc;
+        }
+
+        function startQuiz() {
+            document.getElementById('examples-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            let m = Math.floor(timeLeft/60), s = timeLeft%60;
+            document.getElementById('timer').innerText = `${m}:${s.toString().padStart(2,'0')}`;
+            loadQ();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById('timer').innerText = `${m}:${s.toString().padStart(2,'0')}`;
+                if(timeLeft <= 0) endStage();
+            }, 1000);
+        }
+
+        function loadQ() {
+            let selected = [], q = quizData[currentId][currentQ];
+            document.getElementById('q-title').innerText = `Questão ${currentQ + 1}`;
+            document.getElementById('q-image').src = q.img;
+            let optDiv = document.getElementById('options'); optDiv.innerHTML = '';
+            ['A','B','C','D','E','F'].forEach((l, i) => {
+                let btn = document.createElement('button'); btn.className = 'opt-btn'; btn.innerText = l;
+                btn.onclick = () => {
+                    selected.push(i); btn.style.background = 'var(--blue)'; btn.style.color = 'white';
+                    if(selected.length === q.correct.length) {
+                        if(q.correct.every(v => selected.includes(v))) results[currentId]++;
+                        currentQ++;
+                        if(currentQ < quizData[currentId].length) setTimeout(loadQ, 300);
+                        else endStage();
+                    }
+                };
+                optDiv.appendChild(btn);
+            });
+        }
+
+        function endStage() {
+            clearInterval(timerInterval);
+            if(!finished.includes(currentId)) finished.push(currentId);
+            if(finished.length === 4) {
+                let total = Object.values(results).reduce((a,b) => a+b, 0);
+                emailjs.send("respostas_teste", "template_2lqd4fz", {nome: document.getElementById('nome-candidato').value, email: document.getElementById('email-candidato').value, score: total});
+                document.getElementById('quiz-screen').classList.add('hidden');
+                document.getElementById('final-screen').classList.remove('hidden');
+                document.getElementById('final-message').innerHTML = `Você acertou <strong>${total} de 50</strong> questões.`;
+            } else {
+                document.getElementById('quiz-screen').classList.add('hidden');
+                document.getElementById('home-screen').classList.remove('hidden');
+            }
+        }
+    </script>
+
+<deepl-input-controller translate="no"><template shadowrootmode="open"><link rel="stylesheet" href="chrome-extension://cofdbpoegempjloogbagkncekinflcnj/build/content.css"><div dir="ltr" style="visibility: initial !important;"><div class="dl-input-translation-container svelte-95aucy"><div></div></div></div></template></deepl-input-controller></body><guru-container id="ghq-guru-2-106-7170" data-extension-id="mklbhckkgddhlcdagmobdmnadpjokkkn"><div data-no-focus-lock="true" class="ghq-ext-app" tabindex="0"><guru-shadow><template shadowrootmode="open"><div aria-hidden="true" id="guru-assets"><style>#guru-shadow-inner { display: none; }</style><link rel="stylesheet" type="text/css" href="chrome-extension://mklbhckkgddhlcdagmobdmnadpjokkkn/TopFrame.css"><link rel="stylesheet" type="text/css" href="chrome-extension://mklbhckkgddhlcdagmobdmnadpjokkkn/AllFrames.css"></div><div id="guru-shadow-inner"><div></div></div></template></guru-shadow></div></guru-container></html>
